@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Fraser McKechnie</title>
+<meta name="claude:search" content="A personal climbing website with climbing writing from sea cliffs, Scottish crags and Chamonix alpine routes, plus a gallery of paintings. Photo-led layout with a full-width hero image, recent writing cards and a strip of paintings.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>.view[hidden]{display:none}</style></head><body data-page="home"><header></header><div class="view" id="v-home">
+<div class="hero">
+  <img id="hero-img" alt="Climber with ice axes on a snow-covered rock face" style="object-position:40% 37%">
+  <div class="wrap">
+    <h1 data-site="tagline">Climbing trips and paintings</h1>
+    <p data-site="intro"></p>
+    <a class="btn" href="#about">About me</a>
+  </div>
+  <small id="hero-cap"></small>
+</div>
+
+<section id="trips">
+  <div class="wrap">
+    <div class="head"><h2>Latest writing</h2><a class="more" href="#all-trips">All writing →</a></div>
+    <div class="trips" id="latest"></div>
+  </div>
+</section>
+
+<section class="band" id="paintings">
+  <div class="wrap">
+    <div class="head"><h2>Paintings</h2><a class="more" href="#gallery">View the gallery →</a></div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split">
+    <img id="about-img" alt="Bouldering on an overhang in a forest" style="object-position:66% 50%">
+    <div>
+      <h2>About me</h2>
+      <div id="about-text"></div>
+    </div>
+  </div>
+</section>
+</div><div class="view" id="v-all-trips">
+<div class="banner"><img src="images/fraser/swiss-route-grand-capucin.jpg" alt="Granite cracks above a glacier"></div>
+<section>
+  <div class="wrap">
+    <h1>Writing</h1>
+    <p class="note">Drafts based on UKClimbing posts, to be rewritten.</p>
+    <div class="list" id="all" style="margin-top:48px"></div>
+  </div>
+</section>
+<section><div class="wrap"><h2>Photos</h2><div class="paint"><figure><img src="images/climbing/alpine-crack.jpg" alt="Looking down on a climber in a granite crack above Chamonix" loading="lazy"></figure><figure><img src="images/climbing/alpine-ridge.jpg" alt="Climber in a red jacket on a rocky alpine ridge" loading="lazy"></figure><figure><img src="images/climbing/alpine-belay.jpg" alt="Climber with coiled ropes on a belay above a glacier" loading="lazy"></figure><figure><img src="images/climbing/sea-cliff.jpg" alt="Climber leading on a steep sea cliff" loading="lazy"></figure><figure><img src="images/climbing/granite-belay.jpg" alt="Climber racked up at the foot of a granite face" loading="lazy"></figure><figure><img src="images/climbing/glen-boulder.jpg" alt="Bouldering on an overhang above a glen" loading="lazy"></figure><figure><img src="images/climbing/forest-boulder.jpg" alt="Bouldering on an overhang in a forest" loading="lazy"></figure><figure><img src="images/climbing/summit.jpg" alt="Climber standing on a summit under a blue sky" loading="lazy"></figure></div></div></section></div><div class="view" id="v-trip">
+<div class="banner"><img id="cover" alt=""></div>
+<section>
+  <div class="wrap"><article id="post"></article></div>
+</section>
+</div><div class="view" id="v-gallery">
+<section>
+  <div class="wrap">
+    <h1>Paintings</h1>
+    <p data-site="paintingsBy"></p>
+    
+    <div class="paint" id="paint" style="margin-top:40px"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Painting viewer">
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous painting">‹</button>
+  <img alt="">
+  <p></p>
+  <button class="next" aria-label="Next painting">›</button>
+</div>
+</div><footer></footer><script src="js/content.js"></script><script src="js/site.js"></script></body></html>
