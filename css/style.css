@@ -159,3 +159,19 @@ header .wrap{justify-content:flex-end}
 @media(max-width:600px){.track img{height:240px}}
 @media(prefers-reduced-motion:reduce){.strip-move{overflow-x:auto}.track>div[aria-hidden]{display:none}}
 
+
+/* old-book style opening word */
+#post .dropcap{float:left;font:600 3.25em/.95 "Inter",system-ui,sans-serif;letter-spacing:-.03em;margin:0 .14em 0 0}
+
+/* opening quote */
+#post blockquote{margin:28px 0 36px;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-style:italic;font-size:1.25em;line-height:1.5}
+#post blockquote p{margin:0 0 .4em}
+#post blockquote p:last-child{font-size:.7em;font-style:normal;color:var(--soft);margin:0}
+@media(min-width:601px){.hero p{max-width:26em}}
+.hero h1{margin-bottom:.1em}
+.hero h1+p{margin-top:0}
+
+/* one sliding underline for the menu */
+header nav{position:relative}
+header nav a,header nav a[aria-current]{border-bottom-color:transparent !important;box-shadow:none !important;text-decoration:none}
+.nav-bar{position:absolute;left:0;top:0;height:2px;background:var(--accent);transition:transform .35s ease,width .35s ease,opacity .2s;pointer-events:none}

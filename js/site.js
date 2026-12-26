@@ -133,3 +133,16 @@ if(location.hash==="#photos")sec.scrollIntoView()}
 // Wide screens get the landscape banner, phones keep the original
 {const img=document.querySelector(".hero img"),tall=img&&img.getAttribute("src"),mq=matchMedia("(min-aspect-ratio: 5/4)");
 if(img){const set=()=>{img.src=mq.matches?"images/climbing/winter-wide.jpg":tall};mq.addEventListener("change",set);set()}}
+
+// The orange menu underline follows the section on screen
+{const nav=document.querySelector("header nav"),links=[...nav.querySelectorAll("a")],bar=document.createElement("span");
+bar.className="nav-bar";bar.setAttribute("aria-hidden","true");nav.append(bar);
+const move=()=>{const a=nav.querySelector('a[aria-current="page"]');bar.style.opacity=a?1:0;
+if(a){bar.style.width=a.offsetWidth+"px";bar.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop+a.offsetHeight-2}px)`}};
+const spy=()=>{if(document.getElementById("v-home").hidden){move();return}
+let cur="#home";for(const id of ["trips","photos","paintings","about"]){const s=document.getElementById(id);if(s&&s.getBoundingClientRect().top<=innerHeight*.4)cur="#"+id}
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)cur="#about";
+links.forEach(a=>{const on=a.getAttribute("href")===cur;if(on!==a.hasAttribute("aria-current"))on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});move()};
+new MutationObserver(move).observe(nav,{subtree:true,attributeFilter:["aria-current"]});
+addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);addEventListener("hashchange",spy);addEventListener("load",spy);
+document.fonts&&document.fonts.ready.then(spy);spy()}

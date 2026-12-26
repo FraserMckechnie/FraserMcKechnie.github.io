@@ -14,7 +14,7 @@
 const SITE = {
   name: "Fraser McKechnie",
   tagline: "Hi, I’m Fraser.",
-  intro: "",
+  intro: "I climb, run and paint in Scotland and abroad.",
   heroImage: "images/climbing/winter-lead.jpg",
   heroCaption: "",
   aboutImage: "images/climbing/forest-boulder.jpg",
@@ -36,7 +36,7 @@ const TRIPS = [
   "excerpt": "It was a period of unstable weather in Chamonix.",
   "body": [
     "<blockquote><p>‘Some mountaineers are proud of having done all their climbs without bivouac. How much they have missed!’</p><p>Gaston Rebuffat</p></blockquote>",
-    "<p>It was a period of unstable weather in Chamonix. The days previous were plagued with afternoon thunderstorms which forced most down from the mountains. However, not all hope was lost, as Meteo bleu predicted a 2 day weather window was opening up.</p>",
+    "<p><span class=\"dropcap\">It</span> was a period of unstable weather in Chamonix. The days previous were plagued with afternoon thunderstorms which forced most down from the mountains. However, not all hope was lost, as Meteo bleu predicted a 2 day weather window was opening up.</p>",
     "<p>And open up it did. Lucas and I had spent the evening jumping crevasses on our way down the Vallee Blanche towards the base of Grand Capucin with the goal of climbing the Swiss Route - a 400m 6b-ish trad climb straight up the east face of the granite spire. Such a route would be impossible to complete in a day from Chamonix unless you take performance enhancing drugs, and so we, like most parties, opted to bivouac beneath the route.</p>",
     "<p>Whilst having never actually bivvyed before, I had seen quite a few YouTube videos on the subject and decided to learn on the fly. I began to cut a platform out of the glacier with my boots and soon enough had a decently flat rectangle which fitted my sleeping pad perfectly. Lucas opted to just pick a bit of ground that was flat in the first place, but each to their own. We boiled snow and rehydrated our overpriced freeze dried meals - which tasted shockingly good - before melting even more snow for drinking water. Whilst we milled about completing our tasks, we each stopped momentarily to take in the view of the sun setting behind the distant mountains. I pointed out the Dente du Geant, Lucas found the Walker Spur and we both sat in awe at the scene which had quietly presented itself before us. In that moment I felt like a speck of dust compared to the giants which towered all around.</p>",
     {
