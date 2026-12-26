@@ -175,3 +175,10 @@ header .wrap{justify-content:flex-end}
 header nav{position:relative}
 header nav a,header nav a[aria-current]{border-bottom-color:transparent !important;box-shadow:none !important;text-decoration:none}
 .nav-bar{position:absolute;left:0;top:0;height:2px;background:var(--accent);transition:transform .35s ease,width .35s ease,opacity .2s;pointer-events:none}
+
+/* draggable photo strip */
+.strip-move{overflow:hidden !important;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.strip-move.held{cursor:grabbing}
+.strip-move .track{animation:none !important}
+.strip-move .track>div[aria-hidden]{display:flex !important}
+.strip-move img{-webkit-user-drag:none;-webkit-touch-callout:none}

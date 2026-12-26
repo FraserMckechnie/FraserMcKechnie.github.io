@@ -146,3 +146,15 @@ links.forEach(a=>{const on=a.getAttribute("href")===cur;if(on!==a.hasAttribute("
 new MutationObserver(move).observe(nav,{subtree:true,attributeFilter:["aria-current"]});
 addEventListener("scroll",spy,{passive:true});addEventListener("resize",spy);addEventListener("hashchange",spy);addEventListener("load",spy);
 document.fonts&&document.fonts.ready.then(spy);spy()}
+
+// Grab and pull the photo strips; they drift on again after you let go
+document.querySelectorAll(".strip-move").forEach(box=>{const track=box.querySelector(".track"),set=track.firstElementChild;
+const calm=matchMedia("(prefers-reduced-motion: reduce)");let pos=0,v=0,held=false,lastX=0,lastT=0,prev=performance.now();
+track.querySelectorAll("img").forEach(i=>i.draggable=false);
+box.addEventListener("pointerdown",e=>{if(e.button)return;held=true;v=0;lastX=e.clientX;lastT=e.timeStamp;try{box.setPointerCapture(e.pointerId)}catch(err){}box.classList.add("held")});
+box.addEventListener("pointermove",e=>{if(!held)return;const dx=e.clientX-lastX;pos-=dx;v=-dx/Math.max(e.timeStamp-lastT,8)*1000;lastX=e.clientX;lastT=e.timeStamp});
+const release=e=>{if(!held)return;held=false;box.classList.remove("held");if(e.timeStamp-lastT>80)v=0;v=Math.max(-2500,Math.min(2500,v))};
+box.addEventListener("pointerup",release);box.addEventListener("pointercancel",release);
+const frame=now=>{const dt=Math.min((now-prev)/1000,.05);prev=now;const w=set.offsetWidth;
+if(w){if(!held){const drift=calm.matches?0:w/115;pos+=(drift+v)*dt;v*=Math.exp(-3*dt)}pos=((pos%w)+w)%w;track.style.transform=`translateX(${-pos}px)`}
+requestAnimationFrame(frame)};requestAnimationFrame(frame)});
