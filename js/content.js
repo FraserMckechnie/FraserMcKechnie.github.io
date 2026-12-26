@@ -1,5 +1,5 @@
 /*
-  All site content lives here. To add a trip report or a painting,
+  All site content lives here.    To add a trip report or a painting,
   copy one of the entries below, change the text, and point "image"
   at a file in the images/ folder.
 
