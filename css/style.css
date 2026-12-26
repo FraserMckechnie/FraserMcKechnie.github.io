@@ -147,12 +147,14 @@ header .wrap{justify-content:flex-end}
 
 /* photo slider */
 #photos{scroll-margin-top:60px}
-.slider{position:relative;height:min(75vh,640px);background:var(--band)}
-.slider img{width:100%;height:100%;object-fit:contain;display:block}
-.slider button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.85);color:#10212e;font-size:28px;line-height:1;cursor:pointer}
-.s-prev{left:8px}.s-next{right:8px}
-.s-count{text-align:center;color:var(--soft)}
-@media(max-width:600px){header nav{gap:0}header nav a{padding-left:8px;padding-right:8px}.slider{height:65vh}}
-.slider{overflow:hidden}
-.slider img{position:absolute;inset:0}
-.slider button{z-index:1}
+@media(max-width:600px){header nav{gap:0}header nav a{padding-left:8px;padding-right:8px}}
+@media(min-aspect-ratio:5/4){.hero img{object-position:0% 30% !important}}
+
+/* moving photo strip */
+.strip-move{overflow:hidden;width:100%}
+.track{display:flex;width:max-content;animation:drift 115s linear infinite}
+.track>div{display:flex;gap:12px;padding-right:12px}
+.track img{height:340px;width:auto;max-width:none;display:block}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.track img{height:240px}}
+@media(prefers-reduced-motion:reduce){.strip-move{overflow-x:auto}.track>div[aria-hidden]{display:none}}

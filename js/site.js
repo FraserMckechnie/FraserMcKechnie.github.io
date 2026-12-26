@@ -5,7 +5,7 @@
   // Header and footer, shared by every page
   // On the home page the links scroll to sections; elsewhere they go back to the home page at that section
   const home = "";
-  const links = [["#home", "Home", "home"], [home + "#trips", "Writing", "trips"], [home + "#paintings", "Gallery", "gallery"], [home + "#photos", "Photos", "photos"], [home + "#about", "About", "about"]];
+  const links = [["#home", "Home", "home"], [home + "#trips", "Writing", "trips"], [home + "#photos", "Photos", "photos"], [home + "#paintings", "Gallery", "gallery"], [home + "#about", "About", "about"]];
   $("header").innerHTML = `<div class="wrap">
     <nav aria-label="Main">${links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
   </div>`;
@@ -118,22 +118,18 @@ const to=t&&t.id!=="home"?Math.min(t.getBoundingClientRect().top+scrollY-60,docu
 scrollTo({top:from+(to-from)*ease,behavior:"instant"});if(k<1)requestAnimationFrame(step)};
 requestAnimationFrame(step)}
 
-// Photo slider, just before About
-{const shots=["winter-lead","fraser/swiss-route-grand-capucin","bivvy","pitch","alpine-belay","summit-selfie","alpine-crack","alpine-ridge","sea-cliff","granite-belay","glen-boulder","forest-boulder","summit"].map(n=>`images/${n.includes("/")?n:"climbing/"+n}.jpg`);
+// Photo strip: every photo in one line, drifting left to right
+{const shots=["fraser/swiss-route-grand-capucin","bivvy","pitch","alpine-belay","summit-selfie","alpine-crack","alpine-ridge","sea-cliff","granite-belay","glen-boulder","summit"].map(n=>`images/${n.includes("/")?n:"climbing/"+n}.jpg`);
+// New random order on each visit
+for(let n=shots.length-1;n>0;n--){const r=Math.floor(Math.random()*(n+1));[shots[n],shots[r]]=[shots[r],shots[n]]}
 const sec=document.createElement("section");sec.id="photos";
-sec.innerHTML=`<div class="wrap"><h2>Photos</h2><div class="slider"><img alt=""><button type="button" class="s-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="s-next" aria-label="Next photo">&#8250;</button></div><p class="s-count"></p></div>`;
-document.getElementById("about").before(sec);
-const box=sec.querySelector(".slider");let img=box.querySelector("img"),i=0,x=null,busy=false,timer;
-const show=()=>{img.alt="Climbing photo "+(i+1);sec.querySelector(".s-count").textContent=(i+1)+" / "+shots.length};
-const restart=()=>{clearInterval(timer);timer=setInterval(()=>go(1),10000)};
-// New photo slides in from the side of the arrow while the old one slides out
-const go=d=>{restart();if(busy)return;if(!d){img.src=shots[i];show();return}
-busy=true;i=(i+d+shots.length)%shots.length;const old=img,next=old.cloneNode();next.src=shots[i];
-next.decode().catch(()=>{}).then(()=>{box.prepend(next);img=next;show();
-const o={duration:500,easing:"ease-in-out"};
-next.animate([{transform:`translateX(${d*100}%)`},{transform:"translateX(0)"}],o);
-old.animate([{transform:"translateX(0)"},{transform:`translateX(${-d*100}%)`}],{...o,fill:"forwards"}).finished.then(()=>{old.remove();busy=false})})};
-sec.querySelector(".s-prev").onclick=()=>go(-1);sec.querySelector(".s-next").onclick=()=>go(1);
-box.addEventListener("touchstart",e=>x=e.touches[0].clientX,{passive:true});
-box.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40)go(d<0?1:-1)});
-go(0);if(location.hash==="#photos")sec.scrollIntoView()}
+const set=hidden=>shots.map((src,n)=>`<img src="${src}" alt="${hidden?"":"Climbing photo "+(n+1)}">`).join("");
+sec.innerHTML=`<div class="wrap"><h2>Photos</h2></div><div class="strip-move"><div class="track"><div>${set()}</div><div aria-hidden="true">${set(true)}</div></div></div>`;
+document.getElementById("paintings").before(sec);
+// The same strip on the Writing page
+const copy=sec.cloneNode(true);copy.removeAttribute("id");document.getElementById("v-all-trips").append(copy);
+if(location.hash==="#photos")sec.scrollIntoView()}
+
+// Wide screens get the landscape banner, phones keep the original
+{const img=document.querySelector(".hero img"),tall=img&&img.getAttribute("src"),mq=matchMedia("(min-aspect-ratio: 5/4)");
+if(img){const set=()=>{img.src=mq.matches?"images/climbing/winter-wide.jpg":tall};mq.addEventListener("change",set);set()}}
