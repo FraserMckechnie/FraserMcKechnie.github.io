@@ -119,7 +119,7 @@ scrollTo({top:from+(to-from)*ease,behavior:"instant"});if(k<1)requestAnimationFr
 requestAnimationFrame(step)}
 
 // Photo strip: every photo in one line, drifting left to right
-{const shots=["fraser/swiss-route-grand-capucin","bivvy","pitch","alpine-belay","summit-selfie","alpine-crack","alpine-ridge","sea-cliff","granite-belay","glen-boulder","summit"].map(n=>`images/${n.includes("/")?n:"climbing/"+n}.jpg`);
+{const shots=["trip-photo-1","trip-photo-2","trip-photo-3","trip-photo-4","trip-photo-5","trip-photo-6","trip-photo-7","trip-photo-8","fraser/swiss-route-grand-capucin","bivvy","pitch","alpine-belay","alpine-crack","alpine-ridge","sea-cliff","granite-belay","glen-boulder","summit"].map(n=>`images/${n.includes("/")?n:"climbing/"+n}.jpg`);
 // New random order on each visit
 for(let n=shots.length-1;n>0;n--){const r=Math.floor(Math.random()*(n+1));[shots[n],shots[r]]=[shots[r],shots[n]]}
 const sec=document.createElement("section");sec.id="photos";

@@ -158,3 +158,4 @@ header .wrap{justify-content:flex-end}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.track img{height:240px}}
 @media(prefers-reduced-motion:reduce){.strip-move{overflow-x:auto}.track>div[aria-hidden]{display:none}}
+

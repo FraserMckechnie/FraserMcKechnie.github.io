@@ -47,15 +47,12 @@ const TRIPS = [
     {
       "image": "images/climbing/pitch.jpg"
     },
-    {
-      "image": "images/climbing/alpine-belay.jpg"
-    },
-    {
-      "image": "images/climbing/summit-selfie.jpg"
-    },
     "<p>When we reached the top, three words rang into my ears from Lucas:</p>",
     "<p>‘What the fuck’</p>",
     "<p>As it turns out, the lovely people who run the Midi now shut the doors for the evening, locking us out of the warm and dry sanctuary of the lift station and leaving us in the slowly melting ice cave. With no other option we sat up our bivvy bags and began cosying in for a damp and cold night at 3800m. The irony of shivering in a bivvy bag outside a warm dry lift station was not lost on me. We phoned our friends and laughed at our situation - trying to make the most of what was going to be a miserable night. I scrolled on Tiktok for a couple minutes to try to gain some sense of normality, some sense that I wasn’t stuck at the top of a mountain. Looking back this is actually the worst thing ever and says a lot about my relationship with short form media. At the time it helped.</p>",
+    {
+      "image": "images/climbing/alpine-belay.jpg"
+    },
     "<p>At around 21:30 the clouds set in and it started raining. I zipped the bivvy bag most of the way over my head and began breathing a mixture of sweat, mist and carbon dioxide trapped inside the plastic shell. The next few minutes saw my eyes close and my heart rate slow to the rate of sleep. It also saw my ears perk up at the sound of French voices on the other side of the metal door. I jumped up and put my bare feet into my boots. I slammed my body against the door and started banging on it. It opened. I waffled in French and we were let in.</p>",
     "<p>‘Tell no one’ we were told. As such, I would formally like to apologise to the staff at the Mont Blanc Natural Resort for outing you on this occasion. You were very good to us but this is too good a story to not write about. We slept in the heated metal ‘tube’ which stretches over the south face of the Aiguille Du Midi. For the first time in 2 days, I felt safe. My heart rate slowed and I fell asleep. I woke only to the sound of thunder and lightning hitting the lift station. I thought to myself what it might be like if we were still huddling in the ice tunnel, with the winds sweeping us and the rain lashing against our bivvy bags. The rest of the night was spent trying to avoid thoughts of ‘what if’ whilst drifting in and out of consciousness.</p>",
     "<p>In the morning we got the first lift down with the staff who stayed up the night before. We arrived back at the campsite and I stripped into nothing but my trousers then collapsed next to the tent. I lay motionless for 45 minutes before showering and sitting in the campsite café with an espresso and my book for the remainder of the morning.</p>",
